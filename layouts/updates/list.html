@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="{{ .Description }}">
+    <title>Updates — ARQOP</title>
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}"><link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a>
+        <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}#mission">Project</a><a href="{{ site.Home.RelPermalink }}#status">Status</a><a href="{{ "chains/" | relURL }}">Networks</a></nav>
+        <span class="topbar-domain">FIELD NOTES</span>
+      </header>
+      <section class="archive-page-head updates-head">
+        <a class="back-link" href="{{ site.Home.RelPermalink }}">ARQOP HOME</a>
+        <p class="eyebrow"><span class="status-dot"></span> Dated field notes</p>
+        <h1>Project<br><em>updates.</em></h1>
+        <p>{{ .Description }}</p>
+      </section>
+      <section class="updates-list" aria-label="Dated updates">
+        {{ $updates := .RegularPages.ByDate.Reverse }}
+        {{ if gt (len $updates) 0 }}
+          {{ range $updates }}
+          <article class="update-card">
+            <time class="update-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+            <div class="update-body">
+              <p class="update-type">{{ .Params.updateType | default "Project update" }}</p>
+              <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+              {{ with .Params.summary }}<p class="update-summary">{{ . }}</p>{{ end }}
+              {{ with .Params.chains }}<ul class="update-chains" aria-label="Related networks">
+                {{ range . }}{{ $slug := . }}{{ with site.GetPage (printf "/chains/%s" $slug) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+              </ul>{{ end }}
+            </div>
+            <a class="update-open" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">Read update</a>
+          </article>
+          {{ end }}
+        {{ else }}
+          <p class="updates-empty">No updates have been posted yet.</p>
+        {{ end }}
+      </section>
+      <footer class="footer"><a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a><span>ARCHIVE, RELAY, QUERY, OPERATE, PRESERVE</span><a href="{{ site.Home.RelPermalink }}">HOME</a></footer>
+    </main>
+  </body>
+</html>

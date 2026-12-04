@@ -11,6 +11,16 @@ Live site: [arqop.org](https://arqop.org/)
 - `static/css/` contains the site stylesheets.
 - `static/keys/contact@arqop.org.asc` is the public OpenPGP key linked from the contact section. Its fingerprint is `6416 7260 5415 C2F7 DBB6 99E4 496F D08B 7988 DD7D`.
 
+## Publishing an update
+
+Create a dated post with the Updates archetype:
+
+```sh
+hugo new updates/2026-12-04-example-update.md
+```
+
+Edit the generated front matter before publishing. Set `title`, `date`, `summary`, and `updateType`; add related chain directory slugs to `chains`, such as `chains = ["slimcoin", "zetacoin"]`. Posts start as drafts. Change `draft` to `false` when they are ready to appear at `/updates/`. When an update records a new chain audit, also update that profile's `lastAudit` and `publicSnapshot` fields in `content/chains/<slug>/index.md`. A snapshot can record `asOf`, `height`, `peers`, `build`, `mining`, and a plain-language `note`; include only values actually checked, and keep wallet and staking data out.
+
 ## Run locally
 
 Install [Hugo Extended](https://gohugo.io/installation/). The GitHub Pages workflow currently uses Hugo Extended 0.128.0.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101713">
+    <meta name="description" content="{{ .Params.summary | default .Title }}">
+    <title>{{ .Title }} — ARQOP Updates</title>
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}"><link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a>
+        <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}#mission">Project</a><a href="{{ "chains/" | relURL }}">Networks</a><a href="{{ "updates/" | relURL }}">Updates</a></nav>
+        <span class="topbar-domain">FIELD NOTES</span>
+      </header>
+      <article class="update-article">
+        <a class="back-link" href="{{ "updates/" | relURL }}">ALL UPDATES</a>
+        <p class="eyebrow"><span class="status-dot"></span> {{ .Params.updateType | default "Project update" }}</p>
+        <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 January 2006" }}</time>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="article-summary">{{ . }}</p>{{ end }}
+        {{ with .Params.chains }}<nav class="article-chains" aria-label="Related networks">
+          <span>RELATED NETWORKS</span>
+          {{ range . }}{{ $slug := . }}{{ with site.GetPage (printf "/chains/%s" $slug) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+        </nav>{{ end }}
+        <div class="article-content">{{ .Content }}</div>
+      </article>
+      <footer class="footer"><a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a><span>ARCHIVE, RELAY, QUERY, OPERATE, PRESERVE</span><a href="{{ "updates/" | relURL }}">ALL UPDATES</a></footer>
+    </main>
+  </body>
+</html>

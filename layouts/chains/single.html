@@ -7,12 +7,13 @@
     <meta name="description" content="{{ .Params.summary }} Why ARQOP keeps a record of {{ .Title }}.">
     <title>{{ .Title }} — ARQOP Chain Archive</title>
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
   </head>
   <body>
     <main class="page-shell profile-shell">
       <header class="topbar">
         <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="ARQOP home"><span class="mark">A</span> ARQOP</a>
-        <nav aria-label="Main navigation"><a href="#history">History</a><a href="#preservation">Why preserve</a><a href="#status">Record</a></nav>
+        <nav aria-label="Main navigation"><a href="#history">History</a><a href="#preservation">Why preserve</a><a href="#status">Record</a><a href="{{ "updates/" | relURL }}">Updates</a></nav>
         <a class="topbar-domain" href="{{ "#directory" | relURL }}">ALL NETWORKS ↗</a>
       </header>
       <section class="profile-hero">
@@ -20,7 +21,7 @@
         <p class="eyebrow"><span class="status-dot"></span> Chain record</p>
         <h1>{{ .Title }}</h1>
         <p class="profile-summary">{{ .Params.summary }}</p>
-        <div class="profile-state"><span class="chain-status status-{{ urlize .Params.status }}">{{ .Params.status }}</span><span class="audit-date">LATEST NOTES<br>NOVEMBER 2026</span></div>
+        <div class="profile-state"><span class="chain-status status-{{ urlize .Params.status }}">{{ .Params.status }}</span><span class="audit-date">LATEST AUDIT<br>{{ with .Params.lastAudit }}{{ time.Format "2 January 2006" . }}{{ else }}DATE NOT RECORDED{{ end }}</span></div>
       </section>
       <section class="profile-content" id="history">
         <p class="section-index">01 / HISTORY</p>
@@ -32,8 +33,24 @@
       </section>
       <section class="profile-content profile-record" id="status">
         <p class="section-index">03 / OPERATING RECORD</p>
-        <div><h2>A dated snapshot.</h2><p class="body-copy">The label “{{ .Params.status }}” reflects the project’s last recorded evidence in November 2026. It is not a live status check. Node health, chain continuity, public reachability, mining support, and explorer availability are assessed separately.</p><p class="record-next">This profile can grow with verified checkpoints, software lineage, recovery notes, and service changes.</p></div>
+        <div><h2>A dated snapshot.</h2><p class="body-copy">The label “{{ .Params.status }}” reflects the project’s last recorded evidence{{ with .Params.lastAudit }} from {{ time.Format "2 January 2006" . }}{{ end }}. It is not a live status check. Node health, chain continuity, public reachability, mining support, and explorer availability are assessed separately.</p><p class="record-next">This profile can grow with verified checkpoints, software lineage, recovery notes, and service changes.</p></div>
       </section>
+      {{ with .Params.publicsnapshot }}
+      <section class="profile-content public-snapshot" id="snapshot">
+        <p class="section-index">04 / NETWORK SNAPSHOT</p>
+        <div>
+          <h2>Observed node state.</h2>
+          <p class="body-copy">Checked {{ time.Format "2 January 2006" .asof }}. This is a dated observation, not live monitoring.</p>
+          <dl class="snapshot-grid">
+            {{ with .height }}<div><dt>Chain height</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with .peers }}<div><dt>Connected peers</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with .build }}<div><dt>Client / build tag</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{ with .mining }}<div><dt>Mining service</dt><dd>{{ . }}</dd></div>{{ end }}
+          </dl>
+          {{ with .note }}<p class="snapshot-note">{{ . }}</p>{{ end }}
+        </div>
+      </section>
+      {{ end }}
       <nav class="profile-pagination" aria-label="Browse other networks">
         {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>← PREVIOUS RECORD</span><strong>{{ .Title }}</strong></a>{{ end }}
         {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><span>NEXT RECORD →</span><strong>{{ .Title }}</strong></a>{{ end }}
