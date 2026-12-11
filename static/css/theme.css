@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#f4efdf;--panel:#fffaf0;--ink:#171717;--muted:#4f4d49;--line:#252525;--acid:#d8fa55;--blue:#4264ff;--red:#f04b3a;--mint:#48bfa5;--yellow:#ffd849;--pink:#fc66a5;--sans:'Manrope',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'DM Mono','SFMono-Regular',Consolas,monospace}
+:root{color-scheme:light;--bg:#F4EEDC;--panel:#EFE8D3;--ink:#171717;--muted:#514E47;--line:#D8D1BE;--acid:#FFD84A;--blue:#405BFF;--red:#FF5B4D;--mint:#55C9AD;--yellow:#FFD84A;--pink:#FF5B4D;--sans:'Space Grotesk',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'Space Mono','SFMono-Regular',Consolas,monospace}
 .wordmark{letter-spacing:-.035em}.mark{color:#171717}
 :root[data-theme=dark] .mark{color:#101713}
 :root .topbar nav .nav-pool{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:2px solid var(--ink);background:var(--yellow);color:#171717;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
@@ -36,3 +36,21 @@ html{background:var(--bg)}body{background:var(--bg);color:var(--ink)}.page-shell
 @media(max-width:560px){.topbar{gap:10px}.topbar-tools{gap:8px}.topbar-domain{display:none}.theme-toggle{padding:8px 9px;font-size:8px}.hero-art{right:-45%;width:92vw}.hero-copy{width:100%}.service-card{box-shadow:3px 3px 0 var(--ink)}.directory::before{width:42px;height:42px;top:30px}}
 @media(max-width:850px){.topbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "nav";justify-content:stretch;align-items:center;gap:14px;height:auto;min-height:0;padding:18px 0}.topbar>.wordmark{grid-area:brand;justify-self:start}.topbar>nav{grid-area:nav;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.topbar-tools{display:none}}
 @media(max-width:560px){.topbar{gap:12px;padding:14px 0}.topbar nav{gap:9px 16px}.topbar nav .nav-pool{padding:6px 8px;font-size:8px;box-shadow:3px 3px 0 var(--ink)}}
+/* Memphis Field Guide light palette and flat print forms. */
+:root{color-scheme:light;--bg:#F4EEDC;--panel:#EFE8D3;--ink:#171717;--muted:#514E47;--line:#D8D1BE;--blue:#405BFF;--red:#FF5B4D;--mint:#55C9AD;--yellow:#FFD84A;--acid:var(--yellow);--pink:var(--red);--sans:'Space Grotesk',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'Space Mono','SFMono-Regular',Consolas,monospace}
+body{background-image:none!important}
+.hero-art{background:var(--mint);box-shadow:5px 5px 0 var(--ink)}
+.orbit{background:var(--blue)}
+.orbit-two{background:var(--yellow);border-style:solid}
+.core{text-shadow:3px 3px 0 var(--red)}
+.directory::before{display:none!important;content:none!important}
+.primary-link:hover,.landing-cta .primary-link:hover{background:var(--red)!important;color:var(--ink)!important}
+.service-card:nth-child(2){background:var(--red)!important;color:var(--ink)!important}
+.service-card:nth-child(3){background:var(--mint)!important;color:var(--ink)!important}
+.service-card:nth-child(4){background:var(--blue)!important;color:#F4EEDC!important}
+.service-card{box-shadow:3px 3px 0 var(--ink)}
+.service-card:hover{box-shadow:5px 5px 0 var(--ink)}
+.landing-card h2{font-family:var(--sans)}
+.topbar nav .nav-pool{background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.topbar nav .nav-pool:hover{background:var(--mint);color:var(--ink)}
+.status-historical{background:var(--blue)!important;color:#F4EEDC!important}
