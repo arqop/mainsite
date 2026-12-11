@@ -3,17 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101713">
+    <meta name="theme-color" content="#f4efdf">
+    <script>try{const t=localStorage.getItem('arqop-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
     <meta name="description" content="{{ .Description }}">
     <title>Updates — ARQOP</title>
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}"><link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}">
   </head>
   <body>
     <main class="page-shell">
       <header class="topbar">
         <a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a>
         <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}#mission">Project</a><a href="{{ site.Home.RelPermalink }}#status">Status</a><a href="{{ "chains/" | relURL }}">Networks</a></nav>
-        <span class="topbar-domain">FIELD NOTES</span>
+        <div class="topbar-tools"><span class="topbar-domain">FIELD NOTES</span>{{ partial "theme-control.html" . }}</div>
       </header>
       <section class="archive-page-head updates-head">
         <a class="back-link" href="{{ site.Home.RelPermalink }}">ARQOP HOME</a>
@@ -44,5 +46,6 @@
       </section>
       <footer class="footer"><a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a><span>ARCHIVE, RELAY, QUERY, OPERATE, PRESERVE</span><a href="{{ site.Home.RelPermalink }}">HOME</a></footer>
     </main>
+    <script src="{{ "js/theme.js" | relURL }}" defer></script>
   </body>
 </html>

@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101713">
+    <meta name="theme-color" content="#f4efdf">
+    <script>try{const t=localStorage.getItem('arqop-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
     <meta name="description" content="ARQOP is a personal cryptocurrency infrastructure archive: nodes, pools, explorers, and the work of keeping networks usable.">
     <title>{{ site.Title }} — Archive, Relay, Query, Operate, Preserve</title>
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/contact.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}">
   </head>
   <body>
     <main class="page-shell">
@@ -21,7 +23,7 @@
           <a href="{{ "updates/" | relURL }}">Updates</a>
           <a href="#contact">Contact</a>
         </nav>
-        <span class="topbar-domain">ARQOP.ORG</span>
+        <div class="topbar-tools"><span class="topbar-domain">ARQOP.ORG</span>{{ partial "theme-control.html" . }}</div>
       </header>
 
       <section class="hero" aria-labelledby="hero-title">
@@ -135,5 +137,6 @@
         }
       });
     </script>
+    <script src="{{ "js/theme.js" | relURL }}" defer></script>
   </body>
 </html>

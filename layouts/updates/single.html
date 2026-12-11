@@ -3,17 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101713">
+    <meta name="theme-color" content="#f4efdf">
+    <script>try{const t=localStorage.getItem('arqop-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
     <meta name="description" content="{{ .Params.summary | default .Title }}">
     <title>{{ .Title }} — ARQOP Updates</title>
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}"><link rel="stylesheet" href="{{ "css/updates.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/theme.css" | relURL }}">
   </head>
   <body>
     <main class="page-shell">
       <header class="topbar">
         <a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a>
         <nav aria-label="Main navigation"><a href="{{ site.Home.RelPermalink }}#mission">Project</a><a href="{{ "chains/" | relURL }}">Networks</a><a href="{{ "updates/" | relURL }}">Updates</a></nav>
-        <span class="topbar-domain">FIELD NOTES</span>
+        <div class="topbar-tools"><span class="topbar-domain">FIELD NOTES</span>{{ partial "theme-control.html" . }}</div>
       </header>
       <article class="update-article">
         <a class="back-link" href="{{ "updates/" | relURL }}">ALL UPDATES</a>
@@ -29,5 +31,6 @@
       </article>
       <footer class="footer"><a class="wordmark" href="{{ site.Home.RelPermalink }}"><span class="mark">A</span> ARQOP</a><span>ARCHIVE, RELAY, QUERY, OPERATE, PRESERVE</span><a href="{{ "updates/" | relURL }}">ALL UPDATES</a></footer>
     </main>
+    <script src="{{ "js/theme.js" | relURL }}" defer></script>
   </body>
 </html>
